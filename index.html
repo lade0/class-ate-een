@@ -1,0 +1,106 @@
+<html>
+    <head>
+        <title>pick a number to save your life</title>
+        <style>
+
+body {
+
+font-family: Arial, sans-serif;
+
+background: aliceblue;
+
+text-align: center;
+
+padding: 30px;
+
+}
+
+h1 {
+
+color: navy;
+
+}
+
+input {
+
+padding: 8px;
+
+margin: 5px;
+
+border: 2px solid navy;
+
+border-radius: 6px;
+
+width: 220px;
+
+}
+
+button {
+
+background: navy;
+
+color: white;
+
+padding: 10px 25px;
+
+border: none;
+
+border-radius: 20px;
+
+cursor: pointer;
+
+}
+
+#timer {
+
+color: grey;
+
+}
+
+</style>
+    </head>
+    <body>
+        <h1>you need to pick one number to save your life with the martian death ray pointing at earth, who do you choose? "i want ________!"</h1>
+        <input type="text" id="name" placeholder="Enter your name" required>
+        <br>
+        <p id="messagename"></p>
+        <input type="number" id="number" placeholder="Enter a number 1-5" min="1" max="5" required>
+        <p id="messagenumber"></p>
+        <button onclick="submitForm()">shot to save your life</button>
+        <p id="result"></p>
+        <p id="timer"></p>
+        <script>
+            var seconds =0;
+            setInterval(function() {
+                seconds++;
+                document.getElementById("timer").innerHTML = "Time elapsed: " + seconds + " seconds";
+            }, 1000);
+            function submitForm() {
+                var name = document.getElementById("name").value;
+                var number = document.getElementById("number").value;
+                var okay=true;
+                if (name === "") {
+                    document.getElementById("messagename").innerHTML = "Please enter your name.";
+                    okay=false;
+                    return;
+                } else {
+                    document.getElementById("messagename").innerHTML = "huh; some kind of name you have";
+                }
+                if (number < 1 || number > 5) {
+                    document.getElementById("messagenumber").innerHTML = "Please enter a number between 1 and 5.";
+                    okay=false;
+                    return;
+                } else {
+                    document.getElementById("messagenumber").innerHTML = "could this be the dagger or could this be goodbye?";
+                }
+                if (okay == true) {
+                    var random = Math.floor(Math.random() * 5) + 1;
+                    if (number == random) {
+                        document.getElementById("result").innerHTML = "and the number is.... Good! saved your life in ___ seconds" + name + " with the number " + number + "";
+                    } else {
+                        document.getElementById("result").innerHTML = "and the number is.... Bad! you are dead in ___ seconds" + name + " with the number " + number + "";}
+                }
+            }
+        </script>
+    </body>
+</html>
